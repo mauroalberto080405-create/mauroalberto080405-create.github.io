@@ -17,7 +17,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       'Convierto diseños de Figma en interfaces web claras y responsive con HTML semántico, CSS, TypeScript y Angular.',
     summary: [
       'Soy estudiante de últimos ciclos de Ingeniería de Sistemas Computacionales en la Universidad Privada del Norte (UPN). Durante un intercambio académico en la Universidade do Estado do Rio de Janeiro (UERJ) aprobé Ingeniería de Software con 10/10.',
-      'Tengo experiencia práctica en desarrollo frontend con HTML, CSS y JavaScript gracias a 320 horas de prácticas. En mis proyectos personales construí un lector de facturas full stack con Angular y FastAPI, una tienda online con pagos en línea y este portafolio en Angular, siempre con pruebas automatizadas.',
+      'Tengo experiencia práctica en desarrollo frontend con HTML, CSS y JavaScript gracias a 320 horas de prácticas. En mis proyectos personales construyo aplicaciones full stack con Angular, FastAPI e IA generativa (Gemini): un generador de manuales de procesos con chat RAG, un captador de leads automatizado con n8n, un lector de facturas y una tienda online, siempre con pruebas automatizadas y CI.',
     ],
     lookingFor:
       'Busco prácticas profesionales o un primer empleo como desarrollador junior, donde pueda aportar en el frontend y seguir aprendiendo Java, APIs REST y SQL dentro de un equipo.',
@@ -42,6 +42,62 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
   },
 
   projects: [
+    {
+      id: 'manualia',
+      title: 'ManualIA — manuales de procesos con IA',
+      context: 'Proyecto personal · full stack',
+      category: 'personal',
+      status: 'en-desarrollo',
+      period: { start: '2026-11' },
+      problem:
+        'En muchas empresas los procesos viven en la cabeza de una sola persona: documentarlos toma tiempo y, cuando esa persona falta, nadie sabe cómo hacerlos.',
+      contribution: [
+        'Desarrollé la API en FastAPI: convierte notas o un audio en un manual de procesos (SOP) estructurado con Gemini, que una persona revisa antes de publicar.',
+        'Implementé una base de conocimiento con búsqueda semántica (pgvector): el chat responde solo con manuales publicados y cita su fuente.',
+        'Hice la autenticación a mano: JWT en cookies HttpOnly con refresh rotativo, verificación por correo, roles y Cloudflare Turnstile.',
+        'Publico cada manual en Google Docs y aviso al equipo por correo mediante Google Apps Script.',
+      ],
+      features: [
+        'Manual desde texto o audio, con editor de borradores y pasos reordenables',
+        'Chat RAG con citas verificadas',
+        'Frontend en Angular 22 con modo oscuro y diseño responsive',
+        '106 pruebas de backend (pytest) y 25 de frontend (Vitest) en GitHub Actions',
+      ],
+      tech: ['Angular 22', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL + pgvector', 'Gemini', 'Google Apps Script', 'Docker'],
+      links: [
+        { kind: 'demo', label: 'Ver demo', url: 'https://manualia.onrender.com' },
+        { kind: 'repo', label: 'Código en GitHub', url: 'https://github.com/mauroalberto080405-create/manualia' },
+      ],
+      note: 'Datos de ejemplo ficticios. La demo usa el plan gratuito de Render: si nadie la abrió en 15 min, la primera carga tarda cerca de un minuto.',
+    },
+    {
+      id: 'leadflow',
+      title: 'LeadFlow IA — captación de leads inmobiliarios',
+      context: 'Proyecto personal · automatización',
+      category: 'personal',
+      status: 'prototipo',
+      period: { start: '2026-11' },
+      problem:
+        'Una inmobiliaria pierde clientes cuando tarda en responder: hay que clasificar a cada interesado y avisar rápido al vendedor si está listo para comprar.',
+      contribution: [
+        'Construí la landing y el panel del equipo en Angular 22, con login por correo o Google y un dashboard de métricas.',
+        'Diseñé el flujo en n8n: verifica el captcha, valida los datos, Gemini clasifica el lead y le responde por correo, y si es "caliente" alerta al vendedor por Telegram.',
+        'Protegí los datos en PostgreSQL (Supabase) con RLS y un historial de estados registrado por trigger.',
+        'Probé el flujo con 7 casos esperados, incluido un intento de prompt injection.',
+      ],
+      features: [
+        'Clasificación con salida JSON validada; si la IA falla, el lead se guarda igual',
+        'Dashboard con leads del día, conversión y gráficos (Chart.js)',
+        'Acceso al panel solo para miembros aprobados del equipo',
+        '40 pruebas con Vitest en GitHub Actions',
+      ],
+      tech: ['Angular 22', 'TypeScript', 'Supabase', 'n8n', 'Gemini', 'Chart.js', 'Cloudflare Turnstile'],
+      links: [
+        { kind: 'demo', label: 'Ver demo', url: 'https://mauroalberto080405-create.github.io/leadflow-ia/' },
+        { kind: 'repo', label: 'Código en GitHub', url: 'https://github.com/mauroalberto080405-create/leadflow-ia' },
+      ],
+      note: 'Datos ficticios. La landing y el panel están publicados, pero n8n corre en local: el formulario solo procesa leads durante las demos. WhatsApp y Meta Ads se simulan.',
+    },
     {
       id: 'lector-facturas',
       title: 'Lector de facturas con IA',
@@ -153,19 +209,20 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       context: 'Proyecto académico en equipo · UPN',
       category: 'academico',
       status: 'terminado',
-      period: { start: '2026-11', end: '2026-11' },
+      period: { start: '2026-11', end: '2026-12' },
       problem:
         'Una tienda de equipos tecnológicos necesitaba automatizar la venta en mostrador y el control de inventario.',
       contribution: [
         'Organicé el repositorio: línea base, README, guía de trabajo con Git y plantilla de pull request.',
-        'Desarrollé el ingreso de mercadería por proveedor (con N.° de factura o guía) y la edición de proveedores con validación del RUC.',
-        'Revisé e integré los pull requests del equipo, trabajados en ramas por funcionalidad.',
+        'Desarrollé el ingreso de mercadería y el pedido de reposición por proveedor (exportable a Excel), y la edición de proveedores con validación del RUC.',
+        'Integré los módulos del equipo en el menú (bitácora de accesos, panel de indicadores) y el cierre de sesión.',
+        'Revisé e integré los pull requests del equipo, trabajados en ramas por funcionalidad sobre una rama dev.',
       ],
       features: [
-        'Aplicación de escritorio con 12 pantallas',
+        'Ventas, compras, inventario con kardex, comprobantes y ficha del cliente',
         'Arquitectura en capas (modelos, datos, negocio e interfaz) con inyección de dependencias',
         'Base de datos SQLite de 8 tablas',
-        'Versiones etiquetadas por entrega (v1.0-T2, v2.0-T3)',
+        'Versiones etiquetadas por entrega del curso',
       ],
       tech: ['C#', '.NET 8', 'Windows Forms', 'SQLite', 'Git'],
       links: [
@@ -195,7 +252,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     {
       name: 'Frontend',
       skills: [
-        { name: 'Angular', evidence: 'proyecto-propio', projectId: 'portafolio', detail: 'También en el lector de facturas' },
+        { name: 'Angular', evidence: 'proyecto-propio', projectId: 'manualia', detail: 'También en LeadFlow, el lector de facturas y este portafolio' },
         { name: 'TypeScript', evidence: 'proyecto-propio', projectId: 'portafolio' },
         { name: 'JavaScript (ES6+)', evidence: 'practicas', projectId: 'buska' },
         { name: 'HTML5 semántico', evidence: 'practicas', projectId: 'buska' },
@@ -206,7 +263,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     {
       name: 'Backend y datos',
       skills: [
-        { name: 'APIs REST con FastAPI', evidence: 'proyecto-propio', projectId: 'lector-facturas' },
+        { name: 'APIs REST con FastAPI', evidence: 'proyecto-propio', projectId: 'manualia', detail: 'También en el lector de facturas' },
         { name: 'Python', evidence: 'en-formacion', projectId: 'lector-facturas' },
         { name: 'SQL (MySQL, SQL Server)', evidence: 'academica', detail: 'Curso de Base de Datos' },
         { name: 'MongoDB', evidence: 'academica' },
@@ -219,14 +276,16 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       skills: [
         { name: 'Figma', evidence: 'practicas', projectId: 'buska' },
         { name: 'Git / GitHub', evidence: 'practicas', projectId: 'buska', detail: 'Ramas por funcionalidad y pull requests' },
-        { name: 'Pruebas unitarias', evidence: 'proyecto-propio', projectId: 'lector-facturas', detail: 'pytest, Jasmine y Vitest' },
+        { name: 'Pruebas unitarias', evidence: 'proyecto-propio', projectId: 'manualia', detail: 'pytest, Vitest y Jasmine' },
         { name: 'GitHub Actions (CI/CD)', evidence: 'proyecto-propio', projectId: 'portafolio' },
+        { name: 'Automatización con n8n', evidence: 'proyecto-propio', projectId: 'leadflow' },
         { name: 'Visual Studio Code', evidence: 'practicas' },
       ],
     },
     {
       name: 'Otros',
       skills: [
+        { name: 'IA generativa en aplicaciones (Gemini)', evidence: 'proyecto-propio', projectId: 'manualia', detail: 'Salida JSON, embeddings y RAG' },
         { name: 'OWL y SPARQL', evidence: 'academica', projectId: 'ontologia-uerj' },
         { name: 'Redes y Linux', evidence: 'academica', detail: 'Cursos Cisco NetAcad' },
       ],
