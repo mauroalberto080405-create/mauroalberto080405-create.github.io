@@ -17,7 +17,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       'Convierto diseños de Figma en interfaces web claras y responsive con HTML semántico, CSS, TypeScript y Angular.',
     summary: [
       'Soy estudiante de últimos ciclos de Ingeniería de Sistemas Computacionales en la Universidad Privada del Norte (UPN). Durante un intercambio académico en la Universidade do Estado do Rio de Janeiro (UERJ) aprobé Ingeniería de Software con 10/10.',
-      'Tengo experiencia práctica en desarrollo frontend con HTML, CSS y JavaScript gracias a 320 horas de prácticas. En mis proyectos personales construyo aplicaciones full stack con Angular, FastAPI e IA generativa (Gemini): un generador de manuales de procesos con chat RAG, un captador de leads automatizado con n8n, un lector de facturas y una tienda online, siempre con pruebas automatizadas y CI.',
+      'Tengo experiencia práctica en desarrollo frontend con HTML, CSS y JavaScript gracias a 320 horas de prácticas. En mis proyectos personales construyo aplicaciones full stack con Angular, FastAPI, ASP.NET Core e IA generativa (Gemini): un sistema de rastreo de envíos, un generador de manuales de procesos con chat RAG, un captador de leads automatizado con n8n, un lector de facturas y una tienda online, siempre con pruebas automatizadas y CI.',
     ],
     lookingFor:
       'Busco prácticas profesionales o un primer empleo como desarrollador junior, donde pueda aportar en el frontend y seguir aprendiendo Java, APIs REST y SQL dentro de un equipo.',
@@ -42,6 +42,35 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
   },
 
   projects: [
+    {
+      id: 'enviaya',
+      title: 'EnvíaYa — gestión y rastreo de envíos',
+      context: 'Proyecto personal · full stack .NET',
+      category: 'personal',
+      status: 'terminado',
+      period: { start: '2026-12' },
+      problem:
+        'Una empresa de courier necesita registrar envíos, calcular su costo, asignarlos a repartidores y que el cliente pueda rastrear su paquete sin llamar a nadie.',
+      contribution: [
+        'Desarrollé el sistema web en ASP.NET Core MVC con una arquitectura en capas: las reglas de negocio (costo, máquina de estados, código del envío) viven en un proyecto Core sin dependencias de infraestructura.',
+        'Implementé roles con ASP.NET Core Identity (Admin, Operador, Repartidor) y autorización por recurso en el servidor: un repartidor solo ve y modifica sus envíos.',
+        'Construí el rastreo público (web y API JSON) que nunca expone datos personales, con límite de consultas por IP.',
+        'Generé la guía de envío en PDF con código QR y avisos por correo en una cola en segundo plano.',
+        'Escribí 163 pruebas con xUnit (reglas, servicios e integración HTTP) y desplegué con Docker y GitHub Actions.',
+      ],
+      features: [
+        'Rastreo público con línea de tiempo, en claro y oscuro',
+        'Gestión de envíos con costo calculado en vivo, filtros y exportación a CSV',
+        'Vista móvil del repartidor y dashboard con gráficos (Chart.js)',
+        'Historial auditable de cada cambio de estado',
+      ],
+      tech: ['C#', 'ASP.NET Core MVC', '.NET 10', 'Entity Framework Core', 'SQL Server', 'Identity', 'xUnit', 'Docker'],
+      links: [
+        { kind: 'demo', label: 'Ver demo', url: 'https://enviaya.runasp.net' },
+        { kind: 'repo', label: 'Código en GitHub', url: 'https://github.com/mauroalberto080405-create/enviaya' },
+      ],
+      note: 'Courier ficticio con datos de ejemplo. Prueba el rastreo con el código EY-2026-000001. La demo usa un plan gratuito: la primera visita puede tardar unos segundos.',
+    },
     {
       id: 'manualia',
       title: 'ManualIA — manuales de procesos con IA',
@@ -267,7 +296,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
         { name: 'Python', evidence: 'en-formacion', projectId: 'lector-facturas' },
         { name: 'SQL (MySQL, SQL Server)', evidence: 'academica', detail: 'Curso de Base de Datos' },
         { name: 'MongoDB', evidence: 'academica' },
-        { name: 'C# y .NET', evidence: 'academica', projectId: 'evotech' },
+        { name: 'C# y ASP.NET Core', evidence: 'proyecto-propio', projectId: 'enviaya', detail: 'También en EvoTech (académico)' },
         { name: 'Java y Spring Boot', evidence: 'academica', detail: 'Programación Orientada a Objetos' },
       ],
     },
