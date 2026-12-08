@@ -6,7 +6,12 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   template: `
     <footer class="footer">
       <div class="container">
-        <p>© {{ year }} Mauro Contreras · Hecho con Angular y TypeScript.</p>
+        <p>
+          © {{ year }} Mauro Contreras · Hecho con Angular y TypeScript ·
+          <a [href]="sourceUrl" target="_blank" rel="noopener noreferrer">
+            Código de este sitio<span class="visually-hidden"> (abre en otra pestaña)</span>
+          </a>
+        </p>
       </div>
     </footer>
   `,
@@ -17,4 +22,5 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 })
 export class SiteFooter {
   protected readonly year = new Date().getFullYear();
+  protected readonly sourceUrl = 'https://github.com/mauroalberto080405-create/mauroalberto080405-create.github.io';
 }

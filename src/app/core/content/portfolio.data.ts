@@ -11,16 +11,17 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
   profile: {
     fullName: 'Mauro Alberto Contreras San Miguel',
     displayName: 'Mauro Contreras',
-    role: 'Desarrollador de Software Junior · Frontend',
+    role: 'Desarrollador de Software Junior · Python · C# (.NET) · Angular · IA aplicada',
     location: 'Lima, Perú',
     headline:
-      'Convierto diseños de Figma en interfaces web claras y responsive con HTML semántico, CSS, TypeScript y Angular.',
+      'Desarrollo backend con Python (FastAPI) y C# (ASP.NET Core), frontend con Angular e IA aplicada, con pruebas automatizadas y documentación.',
     summary: [
       'Soy estudiante de últimos ciclos de Ingeniería de Sistemas Computacionales en la Universidad Privada del Norte (UPN). Durante un intercambio académico en la Universidade do Estado do Rio de Janeiro (UERJ) aprobé Ingeniería de Software con 10/10.',
-      'Tengo experiencia práctica en desarrollo frontend con HTML, CSS y JavaScript gracias a 320 horas de prácticas. En mis proyectos personales construyo aplicaciones full stack con Angular, FastAPI, ASP.NET Core e IA generativa (Gemini): un sistema de rastreo de envíos, un generador de manuales de procesos con chat RAG, un captador de leads automatizado con n8n, un lector de facturas y una tienda online, siempre con pruebas automatizadas y CI.',
+      'Desarrollo backend con Python (FastAPI) y C# (ASP.NET Core) sobre bases de datos SQL, frontend con Angular y TypeScript, e IA aplicada: RAG con embeddings, LLM (Gemini) y automatización con n8n. Escribo pruebas automatizadas, uso Git y CI/CD, y documento lo que construyo.',
+      'Antes de mis proyectos personales hice 320 horas de prácticas desarrollando el módulo de comprador de una plataforma web de comercio exterior.',
     ],
     lookingFor:
-      'Busco prácticas profesionales o un primer empleo como desarrollador junior, donde pueda aportar en el frontend y seguir aprendiendo Java, APIs REST y SQL dentro de un equipo.',
+      'Busco prácticas preprofesionales o un primer puesto como desarrollador junior, presencial en Lima o remoto.',
     highlights: [
       '320 h de prácticas en desarrollo web',
       'Intercambio en la UERJ (Brasil)',
@@ -42,6 +43,34 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
   },
 
   projects: [
+    {
+      id: 'manualia',
+      title: 'ManualIA — manuales de procesos con IA',
+      context: 'Proyecto personal · full stack',
+      category: 'personal',
+      status: 'en-desarrollo',
+      period: { start: '2026-11' },
+      problem:
+        'En muchas empresas los procesos viven en la cabeza de una sola persona: documentarlos toma tiempo y, cuando esa persona falta, nadie sabe cómo hacerlos.',
+      contribution: [
+        'Desarrollé la API en FastAPI: convierte notas o un audio en un manual de procesos (SOP) estructurado con Gemini, que una persona revisa antes de publicar.',
+        'Implementé una base de conocimiento con búsqueda semántica (pgvector): el chat responde solo con manuales publicados y cita su fuente.',
+        'Hice la autenticación a mano: JWT en cookies HttpOnly con refresh rotativo, verificación por correo, roles y Cloudflare Turnstile.',
+        'Publico cada manual en Google Docs y aviso al equipo por correo mediante Google Apps Script.',
+      ],
+      features: [
+        'Manual desde texto o audio, con editor de borradores y pasos reordenables',
+        'Chat RAG con citas verificadas',
+        'Frontend en Angular 22 con modo oscuro y diseño responsive',
+        '106 pruebas de backend (pytest) y 25 de frontend (Vitest) en GitHub Actions',
+      ],
+      tech: ['Angular 22', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL + pgvector', 'Gemini', 'Google Apps Script', 'Docker'],
+      links: [
+        { kind: 'demo', label: 'Ver demo', url: 'https://manualia.onrender.com' },
+        { kind: 'repo', label: 'Código en GitHub', url: 'https://github.com/mauroalberto080405-create/manualia' },
+      ],
+      note: 'Datos de ejemplo ficticios. La demo usa el plan gratuito de Render: si nadie la abrió en 15 min, la primera carga tarda cerca de un minuto.',
+    },
     {
       id: 'enviaya',
       title: 'EnvíaYa — gestión y rastreo de envíos',
@@ -72,32 +101,31 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       note: 'Courier ficticio con datos de ejemplo. Prueba el rastreo con el código EY-2026-000001. La demo usa un plan gratuito: la primera visita puede tardar unos segundos.',
     },
     {
-      id: 'manualia',
-      title: 'ManualIA — manuales de procesos con IA',
+      id: 'lector-facturas',
+      title: 'Lector de facturas con IA',
       context: 'Proyecto personal · full stack',
       category: 'personal',
-      status: 'en-desarrollo',
+      status: 'prototipo',
       period: { start: '2026-11' },
       problem:
-        'En muchas empresas los procesos viven en la cabeza de una sola persona: documentarlos toma tiempo y, cuando esa persona falta, nadie sabe cómo hacerlos.',
+        'Registrar facturas de proveedores a mano es lento y propenso a errores: un IGV mal calculado o un RUC mal escrito pasan desapercibidos.',
       contribution: [
-        'Desarrollé la API en FastAPI: convierte notas o un audio en un manual de procesos (SOP) estructurado con Gemini, que una persona revisa antes de publicar.',
-        'Implementé una base de conocimiento con búsqueda semántica (pgvector): el chat responde solo con manuales publicados y cita su fuente.',
-        'Hice la autenticación a mano: JWT en cookies HttpOnly con refresh rotativo, verificación por correo, roles y Cloudflare Turnstile.',
-        'Publico cada manual en Google Docs y aviso al equipo por correo mediante Google Apps Script.',
+        'Desarrollé la API en FastAPI: recibe facturas electrónicas peruanas en PDF, extrae sus datos con un modelo de IA y los guarda en PostgreSQL.',
+        'Separé la extracción (IA) de la validación (código): las reglas contables son funciones puras con pruebas, y una factura con errores queda OBSERVADA para revisión humana.',
+        'Construí el frontend en Angular con signals, formularios reactivos y un único servicio HTTP tipado.',
+        'Escribí pruebas con pytest y Jasmine que no dependen de la IA ni de la base de datos, y se ejecutan en GitHub Actions.',
       ],
       features: [
-        'Manual desde texto o audio, con editor de borradores y pasos reordenables',
-        'Chat RAG con citas verificadas',
-        'Frontend en Angular 22 con modo oscuro y diseño responsive',
-        '106 pruebas de backend (pytest) y 25 de frontend (Vitest) en GitHub Actions',
+        'Validaciones SUNAT: dígito verificador del RUC, IGV del 18 %, totales y suma de ítems',
+        'Detección de facturas duplicadas (RUC + serie-número)',
+        'Listado con filtros por RUC, estado y fechas, y resumen por mes y proveedor',
+        'Proveedor de IA intercambiable (Ollama local u OpenAI)',
       ],
-      tech: ['Angular 22', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL + pgvector', 'Gemini', 'Google Apps Script', 'Docker'],
+      tech: ['Angular 20', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker Compose', 'pytest'],
       links: [
-        { kind: 'demo', label: 'Ver demo', url: 'https://manualia.onrender.com' },
-        { kind: 'repo', label: 'Código en GitHub', url: 'https://github.com/mauroalberto080405-create/manualia' },
+        { kind: 'repo', label: 'Código en GitHub', url: 'https://github.com/mauroalberto080405-create/lector-facturas-ia' },
       ],
-      note: 'Datos de ejemplo ficticios. La demo usa el plan gratuito de Render: si nadie la abrió en 15 min, la primera carga tarda cerca de un minuto.',
+      note: 'Demostración local con facturas ficticias: se ejecuta con Docker y Ollama, sin demo pública. No hace OCR de facturas escaneadas.',
     },
     {
       id: 'leadflow',
@@ -126,33 +154,6 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
         { kind: 'repo', label: 'Código en GitHub', url: 'https://github.com/mauroalberto080405-create/leadflow-ia' },
       ],
       note: 'Datos ficticios. La landing y el panel están publicados, pero n8n corre en local: el formulario solo procesa leads durante las demos. WhatsApp y Meta Ads se simulan.',
-    },
-    {
-      id: 'lector-facturas',
-      title: 'Lector de facturas con IA',
-      context: 'Proyecto personal · full stack',
-      category: 'personal',
-      status: 'prototipo',
-      period: { start: '2026-11' },
-      problem:
-        'Registrar facturas de proveedores a mano es lento y propenso a errores: un IGV mal calculado o un RUC mal escrito pasan desapercibidos.',
-      contribution: [
-        'Desarrollé la API en FastAPI: recibe facturas electrónicas peruanas en PDF, extrae sus datos con un modelo de IA y los guarda en PostgreSQL.',
-        'Separé la extracción (IA) de la validación (código): las reglas contables son funciones puras con pruebas, y una factura con errores queda OBSERVADA para revisión humana.',
-        'Construí el frontend en Angular con signals, formularios reactivos y un único servicio HTTP tipado.',
-        'Escribí pruebas con pytest y Jasmine que no dependen de la IA ni de la base de datos, y se ejecutan en GitHub Actions.',
-      ],
-      features: [
-        'Validaciones SUNAT: dígito verificador del RUC, IGV del 18 %, totales y suma de ítems',
-        'Detección de facturas duplicadas (RUC + serie-número)',
-        'Listado con filtros por RUC, estado y fechas, y resumen por mes y proveedor',
-        'Proveedor de IA intercambiable (Ollama local u OpenAI)',
-      ],
-      tech: ['Angular 20', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker Compose', 'pytest'],
-      links: [
-        { kind: 'repo', label: 'Código en GitHub', url: 'https://github.com/mauroalberto080405-create/lector-facturas-ia' },
-      ],
-      note: 'Demostración local con facturas ficticias: se ejecuta con Docker y Ollama, sin demo pública. No hace OCR de facturas escaneadas.',
     },
     {
       id: 'johari',
@@ -205,34 +206,6 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       note: 'Proyecto de empresa: el código y las capturas no son públicos. Mi participación está respaldada por la constancia de prácticas (320 h).',
     },
     {
-      id: 'portafolio',
-      title: 'Portafolio profesional',
-      context: 'Proyecto personal',
-      category: 'personal',
-      status: 'en-desarrollo',
-      period: { start: '2026-10' },
-      problem:
-        'Necesitaba que un reclutador entienda en pocos minutos qué sé hacer y que un evaluador técnico pueda revisar cómo organizo una aplicación Angular.',
-      contribution: [
-        'Definí el contenido a partir de evidencia verificable, sin porcentajes de dominio.',
-        'Diseñé la interfaz y la implementé con componentes standalone y signals.',
-        'Separé el contenido de la presentación mediante un contrato inyectable.',
-      ],
-      features: [
-        'Contenido tipado y editable desde un solo archivo',
-        'Diseño responsive, modo oscuro automático y navegación por teclado',
-        'Pruebas unitarias con Vitest, incluida una verificación de que no se publiquen datos sensibles',
-      ],
-      tech: ['Angular 22', 'TypeScript', 'CSS', 'Vitest'],
-      links: [
-        {
-          kind: 'repo',
-          label: 'Código en GitHub',
-          url: 'https://github.com/mauroalberto080405-create/mauroalberto080405-create.github.io',
-        },
-      ],
-    },
-    {
       id: 'evotech',
       title: 'EvoTech — sistema de ventas e inventario',
       context: 'Proyecto académico en equipo · UPN',
@@ -258,65 +231,58 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
         { kind: 'repo', label: 'Código en GitHub', url: 'https://github.com/mauroalberto080405-create/EvoTech' },
       ],
     },
-    {
-      id: 'ontologia-uerj',
-      title: 'Ontología formal de Ingeniería de Software',
-      context: 'Proyecto académico · UERJ',
-      category: 'academico',
-      status: 'terminado',
-      period: { start: '2026-05', end: '2026-05' },
-      problem:
-        'Representar de forma estructurada y consultable el conocimiento sobre sistemas de software.',
-      contribution: [
-        'Modelé la jerarquía de clases y las propiedades en Protégé (OWL).',
-        'Escribí consultas en SPARQL sobre la ontología.',
-      ],
-      features: ['Jerarquía de clases', 'Propiedades de objeto y de datos', 'Consultas SPARQL'],
-      tech: ['Protégé', 'OWL', 'SPARQL'],
-      links: [],
-    },
   ],
 
   skillGroups: [
     {
+      name: 'Backend',
+      skills: [
+        { name: 'Python y FastAPI (APIs REST)', evidence: 'proyecto-propio', projectId: 'manualia', detail: 'Con SQLAlchemy; también en el lector de facturas' },
+        { name: 'C# y ASP.NET Core MVC', evidence: 'proyecto-propio', projectId: 'enviaya', detail: 'Razor, Entity Framework Core e Identity' },
+        { name: 'Windows Forms', evidence: 'academica', projectId: 'evotech' },
+        { name: 'Java', evidence: 'academica', detail: 'Programación Orientada a Objetos' },
+      ],
+    },
+    {
       name: 'Frontend',
       skills: [
-        { name: 'Angular', evidence: 'proyecto-propio', projectId: 'manualia', detail: 'También en LeadFlow, el lector de facturas y este portafolio' },
-        { name: 'TypeScript', evidence: 'proyecto-propio', projectId: 'portafolio' },
-        { name: 'JavaScript (ES6+)', evidence: 'practicas', projectId: 'buska' },
-        { name: 'HTML5 semántico', evidence: 'practicas', projectId: 'buska' },
-        { name: 'CSS3 · BEM', evidence: 'practicas', projectId: 'buska' },
-        { name: 'Diseño responsive', evidence: 'practicas', projectId: 'buska' },
+        { name: 'Angular', evidence: 'proyecto-propio', projectId: 'manualia', detail: 'Componentes, signals e inyección de dependencias' },
+        { name: 'TypeScript', evidence: 'proyecto-propio', projectId: 'leadflow' },
+        { name: 'JavaScript (ES6+)', evidence: 'practicas', projectId: 'buska', detail: 'También en Johari' },
+        { name: 'HTML5, CSS3 y diseño responsive', evidence: 'practicas', projectId: 'buska' },
       ],
     },
     {
-      name: 'Backend y datos',
+      name: 'Bases de datos',
       skills: [
-        { name: 'APIs REST con FastAPI', evidence: 'proyecto-propio', projectId: 'manualia', detail: 'También en el lector de facturas' },
-        { name: 'Python', evidence: 'en-formacion', projectId: 'lector-facturas' },
-        { name: 'SQL (MySQL, SQL Server)', evidence: 'academica', detail: 'Curso de Base de Datos' },
-        { name: 'MongoDB', evidence: 'academica' },
-        { name: 'C# y ASP.NET Core', evidence: 'proyecto-propio', projectId: 'enviaya', detail: 'También en EvoTech (académico)' },
-        { name: 'Java y Spring Boot', evidence: 'academica', detail: 'Programación Orientada a Objetos' },
+        { name: 'SQL', evidence: 'proyecto-propio', projectId: 'enviaya', detail: 'JOIN, agregaciones, índices y transacciones' },
+        { name: 'PostgreSQL y pgvector', evidence: 'proyecto-propio', projectId: 'manualia' },
+        { name: 'SQL Server y MySQL', evidence: 'proyecto-propio', projectId: 'enviaya', detail: 'MySQL en el curso de Base de Datos' },
+        { name: 'Supabase y Firebase', evidence: 'proyecto-propio', projectId: 'leadflow', detail: 'Firebase en Johari' },
       ],
     },
     {
-      name: 'Diseño y herramientas',
+      name: 'IA y automatización',
+      skills: [
+        { name: 'Gemini: salida JSON, embeddings y RAG', evidence: 'proyecto-propio', projectId: 'manualia' },
+        { name: 'Ollama', evidence: 'proyecto-propio', projectId: 'lector-facturas' },
+        { name: 'n8n', evidence: 'proyecto-propio', projectId: 'leadflow' },
+      ],
+    },
+    {
+      name: 'Pruebas y DevOps',
+      skills: [
+        { name: 'Pruebas unitarias y de integración', evidence: 'proyecto-propio', projectId: 'enviaya', detail: 'xUnit, pytest y Vitest' },
+        { name: 'Git / GitHub', evidence: 'practicas', projectId: 'buska', detail: 'Ramas por funcionalidad y pull requests' },
+        { name: 'GitHub Actions (CI/CD)', evidence: 'proyecto-propio', projectId: 'enviaya' },
+        { name: 'Docker', evidence: 'proyecto-propio', projectId: 'enviaya' },
+      ],
+    },
+    {
+      name: 'Herramientas',
       skills: [
         { name: 'Figma', evidence: 'practicas', projectId: 'buska' },
-        { name: 'Git / GitHub', evidence: 'practicas', projectId: 'buska', detail: 'Ramas por funcionalidad y pull requests' },
-        { name: 'Pruebas unitarias', evidence: 'proyecto-propio', projectId: 'manualia', detail: 'pytest, Vitest y Jasmine' },
-        { name: 'GitHub Actions (CI/CD)', evidence: 'proyecto-propio', projectId: 'portafolio' },
-        { name: 'Automatización con n8n', evidence: 'proyecto-propio', projectId: 'leadflow' },
-        { name: 'Visual Studio Code', evidence: 'practicas' },
-      ],
-    },
-    {
-      name: 'Otros',
-      skills: [
-        { name: 'IA generativa en aplicaciones (Gemini)', evidence: 'proyecto-propio', projectId: 'manualia', detail: 'Salida JSON, embeddings y RAG' },
-        { name: 'OWL y SPARQL', evidence: 'academica', projectId: 'ontologia-uerj' },
-        { name: 'Redes y Linux', evidence: 'academica', detail: 'Cursos Cisco NetAcad' },
+        { name: 'Visual Studio Code y Visual Studio', evidence: 'practicas' },
       ],
     },
   ],
@@ -338,14 +304,14 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       institution: 'Universidad Privada del Norte (UPN)',
       period: { start: '2022' },
       details: [
-        'Cursos: Programación Orientada a Objetos, Base de Datos, Diseño y Arquitectura de Software, Sistemas Inteligentes y Machine Learning, Sistemas Operativos, Redes.',
+        'Cursos: Programación Orientada a Objetos, Base de Datos, Diseño y Arquitectura de Software, Sistemas Inteligentes y Machine Learning, Redes.',
       ],
     },
     {
       program: 'Intercambio académico · Ciência da Computação',
       institution: 'Universidade do Estado do Rio de Janeiro (UERJ), Brasil',
       period: { start: '2026-03', end: '2026-07' },
-      details: ['Engenharia de Software: 10/10', 'Inteligência Artificial: 8,1/10'],
+      details: ['Engenharia de Software: 10/10', 'Inteligência Artificial: 8,1/10', 'Língua Portuguesa I: 8,5/10'],
     },
   ],
 
@@ -371,7 +337,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
 
   languages: [
     { name: 'Español', level: 'Nativo' },
-    { name: 'Portugués', level: 'Intermedio (estudios y residencia en Brasil)' },
-    { name: 'Inglés', level: 'Básico (A2), en formación' },
+    { name: 'Portugués', level: 'Intermedio (viví en Brasil)' },
+    { name: 'Inglés', level: 'Básico (Idiomas PUCP, Básico 9)' },
   ],
 };
