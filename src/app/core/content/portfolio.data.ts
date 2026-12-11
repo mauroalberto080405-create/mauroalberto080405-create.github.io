@@ -331,6 +331,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     { name: 'CCNA: Introduction to Networks', issuer: 'Cisco Networking Academy', date: '2025-06', relevance: 'principal' },
     { name: 'AWS Academy Cloud Foundations', issuer: 'AWS Academy', date: '2025-07', hours: 20, relevance: 'principal' },
     { name: 'CLP: Advanced Programming in C', issuer: 'Cisco Networking Academy', date: '2023', relevance: 'principal' },
+    { name: 'Introduction to IoT', issuer: 'Cisco Networking Academy', date: '2024-06', relevance: 'complementaria' },
     { name: 'Introduction to Cybersecurity', issuer: 'Cisco Networking Academy', date: '2022-06', relevance: 'complementaria' },
     { name: 'Programa de Ofimática Pro (nivel intermedio)', issuer: 'CERTUS', date: '2025', hours: 147, relevance: 'complementaria' },
   ],
