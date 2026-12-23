@@ -15,7 +15,7 @@ import { PROJECT_CATEGORY, PROJECT_STATUS } from './project-labels';
         <h3 [id]="titleId()">{{ project().name }}</h3>
         <p class="muted">{{ category() }}. {{ status() }}, <time>{{ project().period | period }}</time>.</p>
       </div>
-      <div>
+      <div class="row__text">
         <p class="row__summary">{{ project().summary }}</p>
         @if (project().note) {
           <p class="muted">{{ project().note }}</p>
@@ -57,11 +57,12 @@ import { PROJECT_CATEGORY, PROJECT_STATUS } from './project-labels';
     @media (max-width: 47.99rem) { .row__thumb { order: -1; } }
     @media (min-width: 48rem) {
       .row { grid-template-columns: minmax(0, 1fr) 16rem; align-items: start; }
-      .row__title { grid-column: 1; }
+      .row__title, .row__text { grid-column: 1; }
       .row__thumb { grid-area: 1 / 2 / 3 / 3; }
     }
     @media (min-width: 64rem) {
       .row { grid-template-columns: 13rem minmax(0, 1fr) 20rem; }
+      .row__text { grid-column: 2; }
       .row__thumb { grid-area: 1 / 3; }
     }
   `,
