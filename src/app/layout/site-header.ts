@@ -1,18 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 const SECTIONS = [
-  { id: 'sobre-mi', label: 'Sobre mí' },
   { id: 'proyectos', label: 'Proyectos' },
-  { id: 'habilidades', label: 'Habilidades' },
   { id: 'experiencia', label: 'Experiencia' },
-  { id: 'certificaciones', label: 'Certificaciones' },
+  { id: 'habilidades', label: 'Habilidades' },
   { id: 'contacto', label: 'Contacto' },
 ] as const;
 
-/**
- * Cabecera fija con enlaces ancla. En móvil la lista se desplaza horizontalmente,
- * así no hace falta un menú desplegable con JavaScript.
- */
+/** Cabecera con enlaces ancla. Fija en escritorio; en móvil se queda arriba para no quitar pantalla. */
 @Component({
   selector: 'app-site-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,9 +15,7 @@ const SECTIONS = [
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="header">
       <div class="container header__inner">
-        <a class="brand" href="#inicio" aria-label="Mauro Contreras, ir al inicio">
-          <span aria-hidden="true">&lt;mc /&gt;</span>
-        </a>
+        <a class="brand" href="#inicio">Mauro Contreras<span class="visually-hidden">, ir al inicio</span></a>
         <nav aria-label="Secciones">
           <ul>
             @for (section of sections; track section.id) {
@@ -34,47 +27,31 @@ const SECTIONS = [
     </header>
   `,
   styles: `
+    :host { display: contents; }
     .skip-link {
       position: absolute;
       left: var(--space-3);
-      top: -4rem;
+      top: -5rem;
       z-index: 100;
-      padding: var(--space-2) var(--space-4);
+      padding: var(--space-3) var(--space-4);
       background: var(--text);
       color: var(--bg);
       border-radius: var(--radius-sm);
     }
     .skip-link:focus { top: var(--space-3); }
 
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(8px);
-      border-block-end: 1px solid var(--border);
+    .header { background: var(--bg); }
+    .header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-6); padding-block: var(--space-3); }
+    .brand { font-weight: 700; padding-block: var(--space-2); text-decoration: none; }
+    ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 clamp(0.75rem, 2.4vw, 2rem); margin: 0; padding: 0; }
+    nav a { display: block; padding-block: 0.6rem; color: var(--muted); font-size: clamp(0.9375rem, 2.5vw, 1rem); text-decoration: none; }
+    @media (max-width: 29.99rem) {
+      nav { width: 100%; }
+      ul { flex-wrap: nowrap; justify-content: space-between; gap: 0.5rem; }
+      nav a { font-size: clamp(0.875rem, 4vw, 0.9375rem); }
     }
-    .header__inner { display: flex; align-items: center; gap: var(--space-5); min-height: var(--header-height); }
-    .brand {
-      flex: none;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-    }
-    nav { overflow-x: auto; scrollbar-width: none; margin-inline-start: auto; }
-    ul { list-style: none; display: flex; gap: var(--space-1); margin: 0; padding: var(--space-1); }
-    nav a {
-      display: block;
-      padding: var(--space-2) var(--space-3);
-      border-radius: var(--radius-sm);
-      color: var(--muted);
-      font-size: var(--text-sm);
-      font-weight: 500;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    nav a:hover { color: var(--text); background: var(--accent-soft); }
+    @media (hover: hover) { nav a:hover { color: var(--text); } }
+    @media (min-width: 48rem) { .header { position: sticky; top: 0; z-index: 50; } }
   `,
 })
 export class SiteHeader {

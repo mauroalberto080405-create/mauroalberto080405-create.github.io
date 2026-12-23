@@ -1,14 +1,15 @@
+/* Tipografía alojada en el propio sitio (licencia OFL). */
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+
 /* ---------- Tokens de diseño ---------- */
 :root {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.3rem;
-  --text-2xl: clamp(1.75rem, 4vw, 2.4rem);
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.75rem, 1.3rem + 1.8vw, 2.625rem);
+  --text-3xl: clamp(2.125rem, 1.4rem + 3vw, 3.5rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -16,44 +17,39 @@
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
-  --space-8: 3rem;
+  --space-7: 3rem;
+  --space-8: clamp(4rem, 9vw, 7.5rem);
 
+  --gutter: clamp(1rem, 4vw, 3rem);
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 16px;
-  --header-height: 3.75rem;
+  --radius-lg: 18px;
 
-  /* Paleta clara (contraste AA o superior sobre --bg y --surface) */
-  --bg: #f7f5f0;
-  --bg-alt: #efece4;
+  /* Neutros: el color lo ponen los proyectos (contraste AA o superior). */
+  --bg: #f6f7f9;
+  --bg-alt: #ebedf1;
   --surface: #ffffff;
-  --text: #1b1d22;
-  --muted: #545964;
-  --border: #e2ded5;
-  --border-strong: #b9b2a5;
-  --accent-strong: #3442c4;
-  --accent-soft: #e4e7fb;
-  --on-accent: #ffffff;
-  --ok: #1d7347;
-  --warn: #935600;
-  --focus: #3442c4;
+  --hover: #e6e9ee;
+  --text: #11151b;
+  --muted: #505966;
+  --border: #d9dde4;
+  --focus: #1f5fd6;
+  /* Cuánto del color del proyecto se mezcla en el fondo de sus capturas. */
+  --tint: 22%;
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111318;
-    --bg-alt: #151820;
-    --surface: #1a1d25;
-    --text: #eceef2;
-    --muted: #a7adb9;
-    --border: #2b303b;
-    --border-strong: #4a5263;
-    --accent-strong: #a3adff;
-    --accent-soft: #23284a;
-    --on-accent: #111318;
-    --ok: #62d59c;
-    --warn: #f0b45a;
-    --focus: #a3adff;
+    --bg: #0e1115;
+    --bg-alt: #151a20;
+    --surface: #171c23;
+    --hover: #1f262f;
+    --text: #eef1f5;
+    --muted: #a5aebb;
+    --border: #2a323d;
+    --focus: #8fb4ff;
+    --tint: 34%;
   }
 }
 
@@ -71,61 +67,56 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
+h1, h2, h3, h4 { line-height: 1.12; font-weight: 650; text-wrap: balance; }
 p { text-wrap: pretty; }
 
-a { color: var(--accent-strong); text-underline-offset: 0.2em; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 a:hover { text-decoration-thickness: 2px; }
 
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 main:focus { outline: none; }
 
-/* Los anclajes quedan visibles bajo la cabecera fija. */
-[id] { scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+[id] { scroll-margin-top: 5rem; }
 
 /* ---------- Utilidades compartidas ---------- */
-.container {
-  width: 100%;
-  max-width: 72rem;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 2rem);
-}
-
-.section { padding-block: clamp(3rem, 8vw, 5.5rem); }
+.container { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--space-8); }
 .section--alt { background: var(--bg-alt); }
 
 .button {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: 2.75rem;
-  padding: 0.6rem 1.1rem;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.35rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
+  background: var(--hover);
   color: var(--text);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: transform 120ms ease-out, background-color 150ms;
 }
-.button:hover { border-color: var(--accent-strong); }
-.button--primary {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
-  color: var(--on-accent);
+.button:active { transform: scale(0.98); }
+.button--primary { background: var(--text); color: var(--bg); }
+@media (hover: hover) {
+  .button:hover { background: var(--border); }
+  .button--primary:hover { background: color-mix(in srgb, var(--text) 84%, var(--bg)); }
 }
-.button--primary:hover { background: color-mix(in srgb, var(--accent-strong) 88%, var(--text)); }
-.button--ghost { background: transparent; }
+
+/* Lista de hechos con fecha: experiencia y formación. */
+.entries { list-style: none; margin: 0; padding: 0; }
+.entries > li { display: grid; gap: var(--space-1) var(--space-6); padding-block: var(--space-5); border-block-start: 1px solid var(--border); }
+.entries h3 { margin: 0; font-size: var(--text-xl); }
+.entries p { margin: var(--space-1) 0 0; max-width: 62ch; }
+.entries .when, .entries .where { color: var(--muted); }
+.entries .when { margin: 0; }
+@media (min-width: 48rem) { .entries > li { grid-template-columns: 13rem minmax(0, 1fr); align-items: baseline; } }
 
 .visually-hidden {
   position: absolute !important;

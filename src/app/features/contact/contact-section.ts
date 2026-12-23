@@ -1,26 +1,19 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Profile } from '../../core/models/portfolio';
-import { SectionHeading } from '../../shared/ui/section-heading';
 
 /** Contacto sin formulario: un `mailto:` real en lugar de un formulario que no envía nada. */
 @Component({
   selector: 'app-contact-section',
-  imports: [SectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="section" id="contacto" aria-labelledby="contacto-titulo">
-      <div class="container contact">
-        <app-section-heading
-          eyebrow="contacto"
-          title="Conversemos"
-          headingId="contacto-titulo"
-          intro="Si tienes una vacante de prácticas o un puesto junior, escríbeme por correo o por LinkedIn."
-        />
+      <div class="container">
+        <h2 id="contacto-titulo">¿Tienes una vacante junior o de prácticas? Escríbeme.</h2>
+        <a class="mail" [href]="'mailto:' + profile().email">{{ profile().email }}</a>
         <div class="actions">
-          <a class="button button--primary" [href]="'mailto:' + profile().email">{{ profile().email }}</a>
-          <a class="button" [href]="profile().cv.url" [attr.download]="profile().cv.fileName">Descargar CV (PDF)</a>
+          <a class="button button--primary" [href]="profile().cv.url" [attr.download]="profile().cv.fileName">Descargar CV</a>
           @for (link of profile().links; track link.url) {
-            <a class="button button--ghost" [href]="link.url" target="_blank" rel="noopener noreferrer">
+            <a class="button" [href]="link.url" target="_blank" rel="noopener noreferrer">
               {{ link.label }}<span class="visually-hidden"> (abre en otra pestaña)</span>
             </a>
           }
@@ -29,10 +22,9 @@ import { SectionHeading } from '../../shared/ui/section-heading';
     </section>
   `,
   styles: `
-    .contact { text-align: center; display: grid; justify-items: center; }
-    .contact app-section-heading { display: grid; justify-items: center; }
-    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
-    .button--primary { overflow-wrap: anywhere; }
+    h2 { margin: 0; max-width: 22ch; font-size: var(--text-3xl); letter-spacing: -0.028em; }
+    .mail { display: inline-block; margin-block: var(--space-5); font-size: var(--text-xl); overflow-wrap: anywhere; }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   `,
 })
 export class ContactSection {

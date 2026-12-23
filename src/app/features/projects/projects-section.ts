@@ -1,37 +1,44 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { Project } from '../../core/models/portfolio';
 import { SectionHeading } from '../../shared/ui/section-heading';
-import { ProjectCard } from './project-card';
+import { ProjectCase } from './project-case';
+import { ProjectRow } from './project-row';
 
+/** Reparte los proyectos: los destacados como caso grande y el resto en formato compacto. */
 @Component({
   selector: 'app-projects-section',
-  imports: [SectionHeading, ProjectCard],
+  imports: [SectionHeading, ProjectCase, ProjectRow],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="section" id="proyectos" aria-labelledby="proyectos-titulo">
       <div class="container">
-        <app-section-heading
-          eyebrow="proyectos"
-          title="Proyectos destacados"
-          headingId="proyectos-titulo"
-          intro="Cada proyecto indica si fue laboral, académico o personal, y en qué estado está. Solo enlazo código y demos que existen."
-        />
-        <div class="grid">
-          @for (project of projects(); track project.id) {
-            <app-project-card [project]="project" />
+        <app-section-heading title="Proyectos destacados" headingId="proyectos-titulo" />
+        <div class="cases">
+          @for (project of featured(); track project.id) {
+            <app-project-case [project]="project" />
           }
         </div>
       </div>
     </section>
+
+    @if (others().length) {
+      <section class="section section--alt" id="mas-proyectos" aria-labelledby="mas-proyectos-titulo">
+        <div class="container">
+          <app-section-heading title="Más proyectos" headingId="mas-proyectos-titulo" />
+          @for (project of others(); track project.id) {
+            <app-project-row [project]="project" />
+          }
+        </div>
+      </section>
+    }
   `,
   styles: `
-    .grid {
-      display: grid;
-      gap: var(--space-5);
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    }
+    .cases { display: grid; gap: var(--space-8); }
   `,
 })
 export class ProjectsSection {
   readonly projects = input.required<readonly Project[]>();
+
+  protected readonly featured = computed(() => this.projects().filter((p) => p.featured));
+  protected readonly others = computed(() => this.projects().filter((p) => !p.featured));
 }

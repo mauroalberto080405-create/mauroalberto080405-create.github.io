@@ -14,7 +14,8 @@ Computacionales (UPN) y desarrollador frontend junior.
 | Angular | 22.2 | Componentes standalone, signals, control flow (`@if`, `@for`), sin `zone.js` |
 | TypeScript | 6.0, modo estricto | Contenido tipado: un dato mal escrito no compila |
 | Vitest + jsdom | 5 | Ejecutor de pruebas por defecto en Angular 22 |
-| CSS puro | — | Variables CSS (tokens), sin frameworks: el sitio pesa ~70 kB transferidos |
+| CSS puro | — | Variables CSS (tokens), sin frameworks: el JS y CSS inicial pesan ~76 kB transferidos |
+| Schibsted Grotesk | — | Tipografía alojada en el propio sitio (`@fontsource-variable`, licencia OFL), sin Google Fonts |
 
 No hay backend: el contenido es estático y no lo necesita. Tampoco hay formulario de contacto; el contacto es un
 enlace `mailto:` real.
@@ -44,20 +45,21 @@ src/app/
 │       └── portfolio.data.spec.ts             # Reglas del contenido (privacidad, referencias, https)
 ├── features/                                  # Una carpeta por sección del sitio
 │   ├── home/home-page.ts                      # Pide el contenido y lo reparte a las secciones
-│   ├── hero/ about/ projects/ skills/ experience/ certifications/ contact/
+│   ├── hero/ projects/ experience/ skills/ education/ certifications/ about/ contact/
 │   └── not-found/                             # Página 404 (carga diferida)
 ├── layout/                                    # Cabecera y pie
 └── shared/
     ├── formatting/partial-date.pipe.ts        # Fechas "ene 2025" o solo "2023" según la fuente
     └── ui/section-heading.ts
 public/cv/                                     # CV descargable
+public/proyectos/                              # Capturas reales de cada proyecto (WebP)
 ```
 
 ## Arquitectura: SRP, OCP y DIP aplicados
 
 | Principio | Problema que resuelve | Archivos | Cómo lo explicaría en una entrevista |
 |---|---|---|---|
-| **SRP** — Responsabilidad única | Mezclar datos, formato y presentación hace que cualquier cambio toque muchos archivos | `project-card.ts`, `home-page.ts`, `partial-date.pipe.ts` | "La tarjeta de proyecto solo presenta el `Project` que recibe por `input()`. No sabe de dónde viene el catálogo. `HomePage` es la única pieza que pide el contenido, y el formato de fechas vive en un pipe aparte que se prueba solo." |
+| **SRP** — Responsabilidad única | Mezclar datos, formato y presentación hace que cualquier cambio toque muchos archivos | `project-case.ts`, `home-page.ts`, `partial-date.pipe.ts` | "La tarjeta de proyecto solo presenta el `Project` que recibe por `input()`. No sabe de dónde viene el catálogo. `HomePage` es la única pieza que pide el contenido, y el formato de fechas vive en un pipe aparte que se prueba solo." |
 | **OCP** — Abierto a extensión, cerrado a modificación | Agregar un proyecto o un estado nuevo no debería obligar a editar componentes | `portfolio.data.ts`, `project-labels.ts`, `skills-section.ts` | "Para añadir un proyecto, agrego un objeto al arreglo `projects`; ningún componente cambia. Los estados están en un `Record<ProjectStatus, …>`: si agrego un estado al tipo, TypeScript me obliga a darle una etiqueta y la tarjeta no necesita ningún `if` nuevo." |
 | **DIP** — Inversión de dependencias | Si las páginas importan el archivo de datos directamente, no se pueden probar con datos falsos ni cambiar el origen | `portfolio-content-source.ts`, `static-portfolio-content-source.ts`, `app.config.ts`, `home-page.spec.ts` | "`HomePage` depende de la abstracción `PortfolioContentSource`, no del archivo de datos. Uso una clase abstracta porque las interfaces de TypeScript desaparecen al compilar y Angular necesita un token que exista en tiempo de ejecución. En `app.config.ts` registro `{ provide: PortfolioContentSource, useClass: StaticPortfolioContentSource }`. En la prueba registro una implementación falsa con el mismo token, y la página la muestra sin cambiar una línea." |
 
@@ -84,15 +86,16 @@ implicaría ajustar `HomePage`. No lo hice asíncrono antes de tiempo para no a�
 - HTML semántico: un `h1`, un `h2` por sección, `section` con `aria-labelledby`, `nav` y `main`.
 - Enlace "Saltar al contenido", foco visible (`:focus-visible`), navegación completa con teclado.
 - Contraste AA en modo claro y oscuro (`prefers-color-scheme`); se respeta `prefers-reduced-motion`.
-- En móvil, la navegación se desplaza horizontalmente en lugar de usar un menú con JavaScript.
+- El visor de la portada sigue el patrón de pestañas: se recorre con flechas, Inicio y Fin.
+- Las capturas declaran ancho y alto (no mueven la página al cargar) y se cargan de forma diferida.
 - Página 404 con carga diferida (`loadComponent`).
 
 ## Validaciones
 
 | Comprobación | Cómo | Resultado |
 |---|---|---|
-| Pruebas unitarias | `npm test -- --watch=false` (12 pruebas) | ✅ |
-| Build de producción | `npm run build` | ✅ ~70 kB transferidos |
+| Pruebas unitarias | `npm test -- --watch=false` (15 pruebas) | ✅ |
+| Build de producción | `npm run build` | ✅ ~76 kB de JS y CSS transferidos |
 | Escritorio, móvil (375 px), modo oscuro, foco con teclado | Revisión manual en el navegador | ✅ sin desbordamiento horizontal |
 | Consola | Sin errores en desarrollo | ✅ |
 | Sitio publicado | Revisión del sitio en GitHub Pages: inicio, CV, enlaces externos, ruta inexistente → 404 de Angular | ✅ |
@@ -108,7 +111,8 @@ Activación única: **Settings → Pages → Source: GitHub Actions**.
 ## Cómo actualizar
 
 - **Proyecto nuevo:** añade un objeto a `projects` en `src/app/core/content/portfolio.data.ts`. Si tiene repo o
-  demo, agrégalos en `links`. Si una habilidad lo respalda, usa su `id` en `projectId`.
+  demo, agrégalos en `links`. Guarda sus capturas en `public/proyectos/` y decláralas en `screenshots`: la primera es
+  la portada. Con `featured: true` se muestra como caso grande. Si una habilidad lo respalda, usa su `id` en `projectId`.
 - **CV:** reemplaza `public/cv/CV_Mauro_Contreras_San_Miguel.pdf`, conservando el nombre.
 - **Certificación verificable:** agrega `verifyUrl` (Credly/NetAcad) y aparecerá el botón "Verificar".
 - Ejecuta `npm test -- --watch=false` antes de hacer push: las pruebas detectan referencias rotas y datos sensibles.

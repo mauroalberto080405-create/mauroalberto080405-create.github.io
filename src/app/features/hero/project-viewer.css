@@ -1,0 +1,73 @@
+.viewer { display: grid; gap: var(--space-4); }
+
+.viewer__tabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 4px var(--gutter);
+}
+
+.viewer__tab {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 550;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+.viewer__tab[aria-selected='true'] { background: var(--text); color: var(--bg); }
+@media (hover: hover) {
+  .viewer__tab:not([aria-selected='true']):hover { background: var(--hover); color: var(--text); }
+}
+
+.viewer__stage {
+  overflow: hidden;
+  padding: clamp(0.75rem, 2.6vw, 2.25rem) clamp(0.75rem, 2.6vw, 2.25rem) 0;
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--tone, var(--muted)) var(--tint), var(--surface));
+  transition: background-color 250ms;
+}
+.viewer__stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  animation: enter 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+
+.viewer__info { display: grid; gap: var(--space-3); padding-block-start: var(--space-4); }
+.viewer__info p { margin: 0; font-size: var(--text-lg); line-height: 1.45; max-width: 46ch; }
+.viewer__info ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: 0; padding: 0; }
+.viewer__info a { display: inline-block; padding-block: var(--space-2); font-weight: 600; }
+
+@media (min-width: 60rem) {
+  .viewer { grid-template-columns: 17rem minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 var(--space-7); }
+  .viewer__tabs {
+    grid-area: 1 / 1;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .viewer__tab { font-size: var(--text-lg); }
+  .viewer__panel { display: contents; }
+  .viewer__stage { grid-area: 1 / 2 / 3 / 3; }
+  .viewer__stage img { aspect-ratio: 16 / 9.4; }
+  .viewer__info { grid-area: 2 / 1; align-content: start; padding: var(--space-5) var(--space-4) 0; }
+  .viewer__info p { font-size: var(--text-base); }
+  .viewer__info ul { flex-direction: column; }
+  .viewer__info a { padding-block: var(--space-1); }
+}

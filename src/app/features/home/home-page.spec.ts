@@ -10,7 +10,7 @@ class FakeContentSource extends PortfolioContentSource {
     return {
       ...PORTFOLIO_CONTENT,
       profile: { ...PORTFOLIO_CONTENT.profile, displayName: 'Persona de prueba' },
-      projects: [{ ...PORTFOLIO_CONTENT.projects[0], id: 'demo', title: 'Proyecto de prueba' }],
+      projects: [{ ...PORTFOLIO_CONTENT.projects[0], id: 'demo', name: 'Proyecto de prueba' }],
     };
   }
 }
@@ -26,6 +26,6 @@ describe('HomePage', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('Persona de prueba');
     expect(text).toContain('Proyecto de prueba');
-    expect(text).not.toContain(PORTFOLIO_CONTENT.projects[1].title);
+    expect(text).not.toContain(PORTFOLIO_CONTENT.projects[1].name);
   });
 });

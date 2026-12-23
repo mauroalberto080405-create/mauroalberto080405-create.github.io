@@ -1,0 +1,29 @@
+.case { display: grid; gap: var(--space-5); }
+
+.case__head h3 { margin: 0; font-size: var(--text-2xl); letter-spacing: -0.02em; }
+.case__head p { margin: var(--space-2) 0 0; max-width: 48ch; font-size: var(--text-xl); line-height: 1.4; color: var(--muted); }
+
+.case__media {
+  display: grid;
+  gap: clamp(0.75rem, 1.8vw, 1.5rem);
+  padding: clamp(0.75rem, 2.6vw, 2.25rem);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--tone, var(--muted)) var(--tint), var(--surface));
+}
+.case__media img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+/* La captura vertical del móvil no debe ocupar toda la pantalla. */
+.case__media .portrait { width: min(100%, 14rem); margin-inline: auto; }
+
+.case__text { display: grid; gap: var(--space-4); }
+.case__problem { margin: 0; max-width: 52ch; font-size: var(--text-lg); }
+.case__links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: var(--space-3) 0 0; padding: 0; }
+.case__links a { display: inline-block; padding-block: var(--space-2); font-weight: 600; }
+.case__meta { margin: 0 0 var(--space-2); max-width: 60ch; color: var(--muted); }
+
+@media (min-width: 48rem) {
+  /* Cada captura crece según su proporción, así todas quedan a la misma altura. */
+  .case__media { display: flex; }
+  .case__media img { flex: var(--ratio) 1 0; min-width: 0; }
+
+  .case__text { grid-template-columns: 1fr 1fr; gap: var(--space-7); }
+}

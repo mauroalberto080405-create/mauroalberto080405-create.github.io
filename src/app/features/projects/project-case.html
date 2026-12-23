@@ -1,0 +1,47 @@
+<article class="case" [attr.aria-labelledby]="titleId()" [style.--tone]="project().tone">
+  <header class="case__head">
+    <h3 [id]="titleId()">{{ project().name }}</h3>
+    <p>{{ project().summary }}</p>
+  </header>
+
+  @if (gallery().length) {
+    <div class="case__media">
+      @for (shot of gallery(); track shot.src) {
+        <img
+          loading="lazy"
+          decoding="async"
+          [src]="shot.src"
+          [width]="shot.width"
+          [height]="shot.height"
+          [alt]="shot.alt"
+          [class.portrait]="shot.height > shot.width"
+          [style.--ratio]="shot.width / shot.height"
+        />
+      }
+    </div>
+  }
+
+  <div class="case__text">
+    <div>
+      <p class="case__problem">{{ project().problem }}</p>
+      <ul class="case__links">
+        @for (link of project().links; track link.url) {
+          <li>
+            <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+              {{ link.label }}<span class="visually-hidden"> de {{ project().name }} (abre en otra pestaña)</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+    <div>
+      <p class="case__meta">
+        {{ category() }}. {{ status() }}, <time>{{ project().period | period }}</time>.
+      </p>
+      @if (project().note) {
+        <p class="case__meta">{{ project().note }}</p>
+      }
+      <app-project-details [project]="project()" />
+    </div>
+  </div>
+</article>

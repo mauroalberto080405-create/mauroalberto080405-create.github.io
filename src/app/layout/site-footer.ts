@@ -16,8 +16,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     </footer>
   `,
   styles: `
-    .footer { padding-block: var(--space-6); border-block-start: 1px solid var(--border); }
-    p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+    .footer { padding-block: var(--space-6); }
+    p { margin: 0; color: var(--muted); }
   `,
 })
 export class SiteFooter {

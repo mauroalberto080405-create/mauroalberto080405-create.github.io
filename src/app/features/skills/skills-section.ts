@@ -1,13 +1,13 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { SkillEvidenceKind, SkillGroup } from '../../core/models/portfolio';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { Project, SkillEvidenceKind, SkillGroup } from '../../core/models/portfolio';
 import { SectionHeading } from '../../shared/ui/section-heading';
 
 /** En lugar de porcentajes, cada habilidad declara de dónde proviene. */
 const EVIDENCE_LABEL: Record<SkillEvidenceKind, string> = {
-  practicas: 'Aplicada en prácticas',
-  'proyecto-propio': 'Aplicada en proyecto propio',
-  academica: 'Formación académica',
-  'en-formacion': 'En formación',
+  practicas: 'En mis prácticas',
+  'proyecto-propio': 'En un proyecto propio',
+  academica: 'En la universidad',
+  'en-formacion': 'Lo estoy aprendiendo',
 };
 
 @Component({
@@ -18,33 +18,28 @@ const EVIDENCE_LABEL: Record<SkillEvidenceKind, string> = {
     <section class="section section--alt" id="habilidades" aria-labelledby="habilidades-titulo">
       <div class="container">
         <app-section-heading
-          eyebrow="habilidades"
-          title="Habilidades y su evidencia"
+          title="Qué sé usar y dónde lo usé"
           headingId="habilidades-titulo"
-          intro="Sin porcentajes: cada habilidad indica dónde la usé y, si existe, enlaza al proyecto que la respalda."
+          intro="Cada habilidad lleva al proyecto donde puedes comprobarla."
         />
-        <div class="groups">
-          @for (group of groups(); track group.name) {
-            <section class="group" [attr.aria-label]="group.name">
-              <h3>{{ group.name }}</h3>
-              <ul>
-                @for (skill of group.skills; track skill.name) {
-                  <li class="skill">
-                    <span class="skill__name">{{ skill.name }}</span>
-                    <span class="skill__evidence" [attr.data-kind]="skill.evidence">
-                      {{ label[skill.evidence] }}@if (skill.detail) {<span> · {{ skill.detail }}</span>}
-                    </span>
-                    @if (skill.projectId) {
-                      <a class="skill__link" [href]="'#proyecto-' + skill.projectId">
-                        Ver evidencia<span class="visually-hidden"> de {{ skill.name }}</span>
-                      </a>
+        @for (group of groups(); track group.name) {
+          <div class="group">
+            <h3>{{ group.name }}</h3>
+            <ul>
+              @for (skill of group.skills; track skill.name) {
+                <li>
+                  <span class="name">{{ skill.name }}</span>
+                  <span class="muted">
+                    {{ label[skill.evidence] }}@if (names().get(skill.projectId ?? ''); as name) {, <a [href]="'#proyecto-' + skill.projectId">{{ name }}</a>}.
+                    @if (skill.detail) {
+                      {{ skill.detail }}.
                     }
-                  </li>
-                }
-              </ul>
-            </section>
-          }
-        </div>
+                  </span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
       </div>
     </section>
   `,
@@ -52,5 +47,8 @@ const EVIDENCE_LABEL: Record<SkillEvidenceKind, string> = {
 })
 export class SkillsSection {
   readonly groups = input.required<readonly SkillGroup[]>();
+  readonly projects = input.required<readonly Project[]>();
+
   protected readonly label = EVIDENCE_LABEL;
+  protected readonly names = computed(() => new Map(this.projects().map((p) => [p.id, p.name])));
 }

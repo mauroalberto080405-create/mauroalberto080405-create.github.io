@@ -1,10 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { Project } from '../../core/models/portfolio';
-import { ProjectCard } from './project-card';
+import { ProjectCase } from './project-case';
 
 const base: Project = {
   id: 'demo',
-  title: 'Demo',
+  name: 'Demo',
+  summary: 'Resumen',
+  featured: true,
+  screenshots: [],
   context: 'Pruebas',
   category: 'academico',
   status: 'prototipo',
@@ -17,13 +20,13 @@ const base: Project = {
 };
 
 function render(project: Project): HTMLElement {
-  const fixture = TestBed.createComponent(ProjectCard);
+  const fixture = TestBed.createComponent(ProjectCase);
   fixture.componentRef.setInput('project', project);
   fixture.detectChanges();
   return fixture.nativeElement as HTMLElement;
 }
 
-describe('ProjectCard', () => {
+describe('ProjectCase', () => {
   it('distingue un prototipo y su categoría', () => {
     const el = render(base);
     expect(el.textContent).toContain('Prototipo');
@@ -31,8 +34,10 @@ describe('ProjectCard', () => {
     expect(el.textContent).toContain('ene 2025 – abr 2025');
   });
 
-  it('no dibuja enlaces cuando el proyecto no tiene ninguno', () => {
-    expect(render(base).querySelectorAll('a').length).toBe(0);
+  it('no dibuja enlaces ni capturas cuando el proyecto no tiene', () => {
+    const el = render(base);
+    expect(el.querySelectorAll('a').length).toBe(0);
+    expect(el.querySelectorAll('img').length).toBe(0);
   });
 
   it('abre los enlaces externos de forma segura', () => {

@@ -14,7 +14,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     role: 'Desarrollador de Software Junior · Python · C# (.NET) · Angular · IA aplicada',
     location: 'Lima, Perú',
     headline:
-      'Desarrollo backend con Python (FastAPI) y C# (ASP.NET Core), frontend con Angular e IA aplicada, con pruebas automatizadas y documentación.',
+      'Desarrollo aplicaciones web con Python, C# y Angular.',
     summary: [
       'Soy estudiante de últimos ciclos de Ingeniería de Sistemas Computacionales en la Universidad Privada del Norte (UPN). Durante un intercambio académico en la Universidade do Estado do Rio de Janeiro (UERJ) aprobé Ingeniería de Software con 10/10.',
       'Desarrollo backend con Python (FastAPI) y C# (ASP.NET Core) sobre bases de datos SQL, frontend con Angular y TypeScript, e IA aplicada: RAG con embeddings, LLM (Gemini) y automatización con n8n. Escribo pruebas automatizadas, uso Git y CI/CD, y documento lo que construyo.',
@@ -45,7 +45,16 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
   projects: [
     {
       id: 'manualia',
-      title: 'ManualIA — manuales de procesos con IA',
+      name: 'ManualIA',
+      summary:
+        'Convierte notas o un audio en un manual de procesos, y un chat responde citando de qué manual salió la respuesta.',
+      featured: true,
+      tone: '#5b4fe0',
+      screenshots: [
+        { src: 'proyectos/manualia-chat.webp', width: 1200, height: 750, alt: 'Chat de ManualIA: alguien pregunta cómo anular una venta y la respuesta cita el manual del que sale.' },
+        { src: 'proyectos/manualia-manual.webp', width: 1200, height: 960, alt: 'Manual publicado en ManualIA, con alcance, responsables y pasos numerados.' },
+        { src: 'proyectos/manualia-audio.webp', width: 1200, height: 750, alt: 'Pantalla de ManualIA para crear un manual a partir de un audio.' },
+      ],
       context: 'Proyecto personal · full stack',
       category: 'personal',
       status: 'en-desarrollo',
@@ -73,7 +82,16 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     },
     {
       id: 'enviaya',
-      title: 'EnvíaYa — gestión y rastreo de envíos',
+      name: 'EnvíaYa',
+      summary:
+        'Un courier registra y reparte sus envíos, y el cliente rastrea su paquete con un código.',
+      featured: true,
+      tone: '#e8741a',
+      screenshots: [
+        { src: 'proyectos/enviaya-panel.webp', width: 1280, height: 800, alt: 'Panel de EnvíaYa con los envíos del día, un gráfico por día y otro por estado.' },
+        { src: 'proyectos/enviaya-rastreo.webp', width: 1280, height: 800, alt: 'Rastreo público de un envío entregado, con su línea de tiempo.' },
+        { src: 'proyectos/enviaya-movil.webp', width: 440, height: 952, alt: 'Vista móvil del repartidor con sus entregas pendientes.' },
+      ],
       context: 'Proyecto personal · full stack .NET',
       category: 'personal',
       status: 'terminado',
@@ -101,8 +119,51 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       note: 'Courier ficticio con datos de ejemplo. Prueba el rastreo con el código EY-2026-000001. La demo usa un plan gratuito: la primera visita puede tardar unos segundos.',
     },
     {
+      id: 'intranet',
+      name: 'Mini Intranet',
+      summary:
+        'Los empleados reportan problemas internos y el área de TI los asigna, comenta y resuelve.',
+      featured: true,
+      tone: '#0b57b8',
+      screenshots: [
+        { src: 'proyectos/intranet-lista.webp', width: 981, height: 613, alt: 'Lista de incidencias con filtros por estado, prioridad y responsable.' },
+        { src: 'proyectos/intranet-detalle.webp', width: 995, height: 622, alt: 'Detalle de una incidencia en proceso, con sus comentarios y su responsable.' },
+        { src: 'proyectos/intranet-panel.webp', width: 995, height: 622, alt: 'Panel de TI con el total de incidencias por estado y prioridad.' },
+      ],
+      context: 'Proyecto personal · full stack',
+      category: 'personal',
+      status: 'terminado',
+      period: { start: '2026-12', end: '2026-12' },
+      problem:
+        'Cuando algo falla en una oficina, el aviso se pierde entre mensajes y nadie sabe quién lo está atendiendo ni en qué estado va.',
+      contribution: [
+        'Desarrollé la API REST con Node.js, Express y TypeScript, separada en rutas, controladores, servicios y repositorios.',
+        'Escribí procedimientos almacenados en SQL Server: el cambio de estado valida, actualiza y deja un comentario en una sola transacción.',
+        'Protegí la API con JWT, contraseñas con bcrypt y permisos por rol: un empleado solo ve lo que reportó.',
+        'Hice la web en Angular 22 con Angular Material, y documenté la API con OpenAPI y Swagger.',
+      ],
+      features: [
+        'Filtros guardados en la URL y paginación',
+        'Panel de TI con totales por estado y prioridad',
+        '83 pruebas de la API con Jest contra un SQL Server real y 18 de la web con Vitest',
+        'Pruebas automáticas en cada cambio con GitHub Actions',
+      ],
+      tech: ['Node.js', 'Express', 'TypeScript', 'SQL Server', 'Angular 22', 'JWT', 'Jest', 'Docker'],
+      links: [
+        { kind: 'repo', label: 'Código en GitHub', url: 'https://github.com/mauroalberto080405-create/mini-intranet-incidencias' },
+      ],
+      note: 'Proyecto de aprendizaje con datos ficticios. Se ejecuta en local; no tiene demo pública.',
+    },
+    {
       id: 'lector-facturas',
-      title: 'Lector de facturas con IA',
+      name: 'Lector de facturas',
+      summary:
+        'Lee facturas en PDF con IA y revisa que cumplan las reglas de SUNAT antes de guardarlas.',
+      featured: false,
+      tone: '#1d4ed8',
+      screenshots: [
+        { src: 'proyectos/lector-facturas.webp', width: 1200, height: 750, alt: 'Lista de facturas del lector: dos observadas por errores y una válida.' },
+      ],
       context: 'Proyecto personal · full stack',
       category: 'personal',
       status: 'prototipo',
@@ -129,7 +190,15 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     },
     {
       id: 'leadflow',
-      title: 'LeadFlow IA — captación de leads inmobiliarios',
+      name: 'LeadFlow IA',
+      summary:
+        'Clasifica con IA a los interesados en un terreno, les responde y avisa al vendedor.',
+      featured: false,
+      tone: '#1f6b45',
+      screenshots: [
+        { src: 'proyectos/leadflow-panel.webp', width: 979, height: 612, alt: 'Panel de LeadFlow con leads del día, calientes, por contactar y tasa de conversión.' },
+        { src: 'proyectos/leadflow-landing.webp', width: 1200, height: 750, alt: 'Landing de un proyecto inmobiliario ficticio, Altos del Valle.' },
+      ],
       context: 'Proyecto personal · automatización',
       category: 'personal',
       status: 'prototipo',
@@ -146,18 +215,25 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
         'Clasificación con salida JSON validada; si la IA falla, el lead se guarda igual',
         'Dashboard con leads del día, conversión y gráficos (Chart.js)',
         'Acceso al panel solo para miembros aprobados del equipo',
-        '40 pruebas con Vitest en GitHub Actions',
+        '46 pruebas con Vitest en GitHub Actions',
       ],
       tech: ['Angular 22', 'TypeScript', 'Supabase', 'n8n', 'Gemini', 'Chart.js', 'Cloudflare Turnstile'],
       links: [
         { kind: 'demo', label: 'Ver demo', url: 'https://mauroalberto080405-create.github.io/leadflow-ia/' },
         { kind: 'repo', label: 'Código en GitHub', url: 'https://github.com/mauroalberto080405-create/leadflow-ia' },
       ],
-      note: 'Datos ficticios. La landing y el panel están publicados, pero n8n corre en local: el formulario solo procesa leads durante las demos. WhatsApp y Meta Ads se simulan.',
+      note: 'Datos ficticios. La automatización corre en mi equipo, así que en la demo pública el formulario muestra una simulación rotulada y no envía ni guarda datos. WhatsApp y Meta Ads también se simulan.',
     },
     {
       id: 'johari',
-      title: 'Johari Shop Beauty — tienda online',
+      name: 'Johari Shop Beauty',
+      summary:
+        'Tienda online de maquillaje con carrito, control de stock y pago con tarjeta o Yape.',
+      featured: false,
+      tone: '#d9658b',
+      screenshots: [
+        { src: 'proyectos/johari-inicio.webp', width: 1200, height: 750, alt: 'Portada de la tienda Johari con el botón para explorar el catálogo.' },
+      ],
       context: 'Proyecto personal · e-commerce',
       category: 'personal',
       status: 'en-desarrollo',
@@ -183,7 +259,11 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     },
     {
       id: 'buska',
-      title: 'BUSKA — módulo de comprador',
+      name: 'BUSKA',
+      summary:
+        'Módulo de comprador de una plataforma de comercio exterior, hecho durante mis prácticas.',
+      featured: false,
+      screenshots: [],
       context: 'Prácticas en Sigue Tu Norte E.I.R.L.',
       category: 'laboral',
       status: 'terminado',
@@ -207,7 +287,11 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     },
     {
       id: 'evotech',
-      title: 'EvoTech — sistema de ventas e inventario',
+      name: 'EvoTech',
+      summary:
+        'Programa de escritorio para ventas e inventario, hecho en equipo para la universidad.',
+      featured: false,
+      screenshots: [],
       context: 'Proyecto académico en equipo · UPN',
       category: 'academico',
       status: 'terminado',
@@ -239,6 +323,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       skills: [
         { name: 'Python y FastAPI (APIs REST)', evidence: 'proyecto-propio', projectId: 'manualia', detail: 'Con SQLAlchemy; también en el lector de facturas' },
         { name: 'C# y ASP.NET Core MVC', evidence: 'proyecto-propio', projectId: 'enviaya', detail: 'Razor, Entity Framework Core e Identity' },
+        { name: 'Node.js y Express con TypeScript', evidence: 'proyecto-propio', projectId: 'intranet' },
         { name: 'Windows Forms', evidence: 'academica', projectId: 'evotech' },
         { name: 'Java', evidence: 'academica', detail: 'Programación Orientada a Objetos' },
       ],
@@ -255,7 +340,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     {
       name: 'Bases de datos',
       skills: [
-        { name: 'SQL', evidence: 'proyecto-propio', projectId: 'enviaya', detail: 'JOIN, agregaciones, índices y transacciones' },
+        { name: 'SQL', evidence: 'proyecto-propio', projectId: 'intranet', detail: 'JOIN, agregaciones, índices, transacciones y procedimientos almacenados' },
         { name: 'PostgreSQL y pgvector', evidence: 'proyecto-propio', projectId: 'manualia' },
         { name: 'SQL Server y MySQL', evidence: 'proyecto-propio', projectId: 'enviaya', detail: 'MySQL en el curso de Base de Datos' },
         { name: 'Supabase y Firebase', evidence: 'proyecto-propio', projectId: 'leadflow', detail: 'Firebase en Johari' },
@@ -272,7 +357,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
     {
       name: 'Pruebas y DevOps',
       skills: [
-        { name: 'Pruebas unitarias y de integración', evidence: 'proyecto-propio', projectId: 'enviaya', detail: 'xUnit, pytest y Vitest' },
+        { name: 'Pruebas unitarias y de integración', evidence: 'proyecto-propio', projectId: 'enviaya', detail: 'xUnit, pytest, Jest y Vitest' },
         { name: 'Git / GitHub', evidence: 'practicas', projectId: 'buska', detail: 'Ramas por funcionalidad y pull requests' },
         { name: 'GitHub Actions (CI/CD)', evidence: 'proyecto-propio', projectId: 'enviaya' },
         { name: 'Docker', evidence: 'proyecto-propio', projectId: 'enviaya' },
@@ -308,7 +393,7 @@ export const PORTFOLIO_CONTENT: PortfolioContent = {
       ],
     },
     {
-      program: 'Intercambio académico · Ciência da Computação',
+      program: 'Intercambio académico en Ciência da Computação',
       institution: 'Universidade do Estado do Rio de Janeiro (UERJ), Brasil',
       period: { start: '2026-03', end: '2026-07' },
       details: ['Engenharia de Software: 10/10', 'Inteligência Artificial: 8,1/10', 'Língua Portuguesa I: 8,5/10'],

@@ -43,9 +43,26 @@ export type ProjectCategory = 'laboral' | 'academico' | 'personal';
 /** Distingue claramente un prototipo de una aplicación terminada. */
 export type ProjectStatus = 'en-desarrollo' | 'prototipo' | 'terminado';
 
+/** Captura real de la aplicación. Ancho y alto reservan el espacio antes de cargar. */
+export interface Screenshot {
+  readonly src: string;
+  readonly width: number;
+  readonly height: number;
+  readonly alt: string;
+}
+
 export interface Project {
   readonly id: string;
-  readonly title: string;
+  /** Nombre corto, para listas y para el visor de la portada. */
+  readonly name: string;
+  /** Qué hace, en una frase. */
+  readonly summary: string;
+  /** Los destacados se muestran como caso con capturas grandes. */
+  readonly featured: boolean;
+  /** Color propio del proyecto: tiñe el fondo de sus capturas. */
+  readonly tone?: string;
+  /** La primera es la portada (visor y miniatura); el caso destacado muestra las demás. */
+  readonly screenshots: readonly Screenshot[];
   readonly context: string;
   readonly category: ProjectCategory;
   readonly status: ProjectStatus;

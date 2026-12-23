@@ -7,41 +7,34 @@ import { SectionHeading } from '../../shared/ui/section-heading';
   imports: [SectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="section" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+    <section class="section section--alt" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
       <div class="container layout">
         <div>
-          <app-section-heading eyebrow="sobre mí" title="Quién soy" headingId="sobre-mi-titulo" />
+          <app-section-heading title="Sobre mí" headingId="sobre-mi-titulo" />
           @for (paragraph of profile().summary; track $index) {
             <p class="prose">{{ paragraph }}</p>
           }
         </div>
-        <aside class="panel" aria-label="Qué busco e idiomas">
-          <h3>Qué busco</h3>
-          <p>{{ profile().lookingFor }}</p>
+        <div>
           <h3>Idiomas</h3>
-          <ul>
+          <dl>
             @for (language of languages(); track language.name) {
-              <li><strong>{{ language.name }}:</strong> {{ language.level }}</li>
+              <dt>{{ language.name }}</dt>
+              <dd>{{ language.level }}</dd>
             }
-          </ul>
-        </aside>
+          </dl>
+        </div>
       </div>
     </section>
   `,
   styles: `
-    .layout { display: grid; gap: var(--space-8); align-items: start; }
-    @media (min-width: 60rem) { .layout { grid-template-columns: 3fr 2fr; } }
-    .prose { max-width: 65ch; font-size: var(--text-lg); line-height: 1.7; }
-    .panel {
-      padding: var(--space-6);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-    }
-    .panel h3 { margin: 0 0 var(--space-2); font-size: var(--text-base); }
-    .panel h3:not(:first-child) { margin-block-start: var(--space-5); }
-    .panel p { margin: 0; }
-    .panel ul { margin: 0; padding-inline-start: 1.1rem; }
+    .layout { display: grid; gap: var(--space-6) var(--space-8); }
+    .prose { margin: 0 0 var(--space-4); max-width: 60ch; font-size: var(--text-lg); }
+    h3 { margin: 0 0 var(--space-4); font-size: var(--text-xl); }
+    dl { margin: 0; }
+    dt { font-weight: 600; }
+    dd { margin: 0 0 var(--space-3); color: var(--muted); }
+    @media (min-width: 60rem) { .layout { grid-template-columns: minmax(0, 1fr) 20rem; } }
   `,
 })
 export class AboutSection {

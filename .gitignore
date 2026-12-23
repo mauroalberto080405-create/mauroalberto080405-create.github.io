@@ -48,3 +48,6 @@ Thumbs.db
 
 # Documento de trabajo con notas privadas sobre el contenido
 /docs/
+
+# Registros del navegador de pruebas
+/.playwright-mcp/

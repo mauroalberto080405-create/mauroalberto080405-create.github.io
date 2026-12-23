@@ -1,0 +1,41 @@
+@if (selected(); as project) {
+  <div class="viewer" [style.--tone]="project.tone">
+    <div class="viewer__tabs" role="tablist" aria-label="Elige un proyecto" (keydown)="onKeydown($event)">
+      @for (item of items(); track item.id; let i = $index) {
+        <button
+          type="button"
+          role="tab"
+          class="viewer__tab"
+          aria-controls="visor-panel"
+          [id]="'visor-' + item.id"
+          [attr.aria-selected]="i === index()"
+          [tabindex]="i === index() ? 0 : -1"
+          (click)="index.set(i)"
+        >
+          {{ item.name }}
+        </button>
+      }
+    </div>
+
+    <div class="viewer__panel" id="visor-panel" role="tabpanel" [attr.aria-labelledby]="'visor-' + project.id">
+      <div class="viewer__stage">
+        @for (shot of project.screenshots.slice(0, 1); track shot.src) {
+          <img [src]="shot.src" [width]="shot.width" [height]="shot.height" [alt]="shot.alt" fetchpriority="high" />
+        }
+      </div>
+      <div class="viewer__info">
+        <p>{{ project.summary }}</p>
+        <ul>
+          <li><a [href]="'#proyecto-' + project.id">Ver el proyecto</a></li>
+          @for (link of project.links; track link.url) {
+            <li>
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+                {{ link.label }}<span class="visually-hidden"> de {{ project.name }} (abre en otra pestaña)</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+}

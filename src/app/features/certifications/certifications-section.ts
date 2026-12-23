@@ -8,31 +8,21 @@ import { SectionHeading } from '../../shared/ui/section-heading';
   imports: [SectionHeading, PartialDatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="section section--alt" id="certificaciones" aria-labelledby="certificaciones-titulo">
+    <section class="section" id="certificaciones" aria-labelledby="certificaciones-titulo">
       <div class="container">
-        <app-section-heading
-          eyebrow="certificaciones"
-          title="Certificaciones y cursos"
-          headingId="certificaciones-titulo"
-          intro="Cuando una credencial tiene enlace público de verificación, aparece junto a ella."
-        />
+        <app-section-heading title="Certificaciones y cursos" headingId="certificaciones-titulo" />
         <ul class="list">
           @for (cert of sorted(); track cert.name) {
-            <li class="item" [class.item--secondary]="cert.relevance === 'complementaria'">
-              <div>
-                <p class="item__name">{{ cert.name }}</p>
-                <p class="item__issuer">
-                  {{ cert.issuer }}@if (cert.hours) {<span> · {{ cert.hours }} h</span>}
-                </p>
-              </div>
-              <div class="item__side">
-                <time>{{ cert.date | partialDate }}</time>
+            <li>
+              <span class="name">{{ cert.name }}</span>
+              <span class="muted">
+                {{ cert.issuer }}@if (cert.hours) {, {{ cert.hours }} horas}. <time>{{ cert.date | partialDate }}</time>.
                 @if (cert.verifyUrl) {
                   <a [href]="cert.verifyUrl" target="_blank" rel="noopener noreferrer">
                     Verificar<span class="visually-hidden"> {{ cert.name }} (abre en otra pestaña)</span>
                   </a>
                 }
-              </div>
+              </span>
             </li>
           }
         </ul>
@@ -40,30 +30,11 @@ import { SectionHeading } from '../../shared/ui/section-heading';
     </section>
   `,
   styles: `
-    .list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
-    @media (min-width: 52rem) { .list { grid-template-columns: 1fr 1fr; } }
-    .item {
-      display: flex;
-      justify-content: space-between;
-      gap: var(--space-4);
-      padding: var(--space-4) var(--space-5);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
-    .item--secondary { background: transparent; }
-    .item p { margin: 0; }
-    .item__name { font-weight: 600; }
-    .item__issuer { color: var(--muted); font-size: var(--text-sm); }
-    .item__side {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: var(--space-1);
-      font-family: var(--font-mono);
-      font-size: var(--text-sm);
-      white-space: nowrap;
-    }
+    .list { list-style: none; display: grid; gap: var(--space-5) var(--space-6); margin: 0; padding: 0; }
+    .name { display: block; font-weight: 600; }
+    .muted { color: var(--muted); }
+    @media (min-width: 40rem) { .list { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 64rem) { .list { grid-template-columns: repeat(3, 1fr); } }
   `,
 })
 export class CertificationsSection {
